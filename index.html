@@ -450,18 +450,59 @@
       box-shadow: 0 0 22px rgba(255, 50, 80, 0.2);
     }
 
+    /* ----- SHIMMER STAR ANIMATION (RED THEME) ----- */
     .rating-stars {
       display: flex;
       gap: 2px;
-      color: #ffb3b3;
       font-size: 1.1rem;
       letter-spacing: 1px;
-      filter: drop-shadow(0 0 6px rgba(255, 60, 90, 0.8));
+      position: relative;
     }
 
     .rating-stars .star-filled {
+      display: inline-block;
       color: #ff4d6d;
       text-shadow: 0 0 8px rgba(255, 60, 90, 0.9);
+      background: linear-gradient(
+        120deg,
+        #ff4d6d 0%,
+        #ff4d6d 40%,
+        #ffe6eb 50%,
+        #ff4d6d 60%,
+        #ff4d6d 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: starShimmer 3s linear infinite;
+    }
+
+    /* Stagger the shimmer so it sweeps left → right across the 5 stars */
+    .rating-stars .star-filled:nth-child(1) { animation-delay: 0s; }
+    .rating-stars .star-filled:nth-child(2) { animation-delay: 0.15s; }
+    .rating-stars .star-filled:nth-child(3) { animation-delay: 0.3s; }
+    .rating-stars .star-filled:nth-child(4) { animation-delay: 0.45s; }
+    .rating-stars .star-filled:nth-child(5) { animation-delay: 0.6s; }
+
+    @keyframes starShimmer {
+      0%   { background-position: 100% 0; filter: drop-shadow(0 0 4px rgba(255, 60, 90, 0.6)); }
+      40%  { background-position: 0% 0;   filter: drop-shadow(0 0 10px rgba(255, 220, 230, 1)); }
+      60%  { background-position: 0% 0;   filter: drop-shadow(0 0 14px rgba(255, 240, 245, 1)); }
+      100% { background-position: -100% 0; filter: drop-shadow(0 0 4px rgba(255, 60, 90, 0.6)); }
+    }
+
+    /* The 5th star gets an extra "final shine" pulse */
+    .rating-stars .star-filled:nth-child(5) {
+      animation: starShimmer 3s linear infinite, finalShine 3s ease-in-out infinite;
+    }
+
+    @keyframes finalShine {
+      0%, 75% { text-shadow: 0 0 8px rgba(255, 60, 90, 0.9); }
+      82%     { text-shadow: 0 0 20px rgba(255, 220, 230, 1), 0 0 40px rgba(255, 60, 90, 1); }
+      90%     { text-shadow: 0 0 8px rgba(255, 60, 90, 0.9); }
+      100%    { text-shadow: 0 0 8px rgba(255, 60, 90, 0.9); }
     }
 
     .rating-text {
@@ -668,7 +709,7 @@
       >
     </div>
 
-    <!-- visible review rating badge -->
+    <!-- visible review rating badge with shimmering stars -->
     <div class="rating-badge" aria-label="Rating: 4.9 out of 5 stars based on 521,892 ratings">
       <div class="rating-stars" aria-hidden="true">
         <span class="star-filled">★</span>
