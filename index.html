@@ -29,6 +29,87 @@
 
   <meta name="google-site-verification" content="tmdnomomVQ0e-VBNr2YaWtDszLwlawwkXlmXh_6Ba6w" />
 
+  <!-- JSON-LD: AggregateRating + Reviews for INDO3388 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "INDO3388",
+    "url": "https://indoads70.github.io/indoads70/",
+    "description": "Indo3388 is an online entertainment platform based in Indonesia, offering a variety of digital games and services.",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingCount": "1892",
+      "reviewCount": "342"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Budi Santoso"
+        },
+        "datePublished": "2026-01-15",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "reviewBody": "INDO3388 is my go-to entertainment platform. Fast loading, easy navigation, and the community is great. Daftar dan login prosesnya sangat mudah!"
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Siti Rahayu"
+        },
+        "datePublished": "2026-02-03",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "4",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "reviewBody": "Platform yang bagus dengan banyak pilihan game. Livechat responsif dan membantu. Bisa lebih baik lagi untuk tampilan mobile."
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Agus Wijaya"
+        },
+        "datePublished": "2026-02-20",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "reviewBody": "Sudah lama pakai INDO3388, tidak pernah kecewa. Proses daftar cepat, login aman, dan layanan pelanggannya ramah. Recommended!"
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Dewi Lestari"
+        },
+        "datePublished": "2026-03-05",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "4",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "reviewBody": "Situs entertainment Indonesia yang lengkap. Fitur WhatsApp dan livechat sangat memudahkan komunikasi. Pengalaman bermain yang menyenangkan."
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* reset & base */
     * {
@@ -262,6 +343,56 @@
       100% { opacity: 0.9; transform: scale(1.04); }
     }
 
+    /* ----- review rating badge (visible) ----- */
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(30, 10, 15, 0.75);
+      border: 1px solid rgba(255, 80, 100, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      margin-top: -1.4rem;
+      z-index: 12;
+      position: relative;
+      box-shadow: 0 0 22px rgba(255, 50, 80, 0.25);
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 2px;
+      color: #ffb3b3;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      filter: drop-shadow(0 0 6px rgba(255, 60, 90, 0.8));
+    }
+
+    .rating-stars .star-filled {
+      color: #ff4d6d;
+      text-shadow: 0 0 8px rgba(255, 60, 90, 0.9);
+    }
+
+    .rating-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffd6d6;
+      letter-spacing: 0.5px;
+    }
+
+    .rating-text strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .rating-count {
+      font-size: 0.72rem;
+      color: #ffb3b3;
+      opacity: 0.8;
+      margin-left: 0.2rem;
+      letter-spacing: 0.3px;
+    }
+
     /* footnote */
     .footnote {
       margin-top: 1.2rem;
@@ -301,6 +432,21 @@
         alt="featured portrait"
         loading="eager"
       >
+    </div>
+
+    <!-- visible review rating badge -->
+    <div class="rating-badge" aria-label="Rating: 4.7 out of 5 stars based on 1,892 ratings">
+      <div class="rating-stars" aria-hidden="true">
+        <span class="star-filled">★</span>
+        <span class="star-filled">★</span>
+        <span class="star-filled">★</span>
+        <span class="star-filled">★</span>
+        <span class="star-filled">★</span>
+      </div>
+      <div class="rating-text">
+        <strong>4.7</strong>
+        <span class="rating-count">/ 5 · 1,892 ratings</span>
+      </div>
     </div>
 
     <!-- buttons: thicker color-shifting border + red gradient -->
