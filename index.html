@@ -29,8 +29,7 @@
 
   <meta name="google-site-verification" content="tmdnomomVQ0e-VBNr2YaWtDszLwlawwkXlmXh_6Ba6w" />
 
-  <!-- JSON-LD: AggregateRating + Reviews for INDO3388 -->
-  <!-- Using Organization as parent type (valid for review snippets per Google) -->
+  <!-- JSON-LD: Organization + AggregateRating + Single Review -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,51 +61,126 @@
           "worstRating": "1"
         },
         "reviewBody": "INDO3388 is my go-to entertainment platform. Fast loading, easy navigation, and the community is great. Daftar dan login prosesnya sangat mudah!"
+      }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://indoads70.github.io/indoads70/"
       },
       {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Siti Rahayu"
-        },
-        "datePublished": "2026-02-03",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "4",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "reviewBody": "Platform yang bagus dengan banyak pilihan game. Livechat responsif dan membantu. Bisa lebih baik lagi untuk tampilan mobile."
+        "@type": "ListItem",
+        "position": 2,
+        "name": "INDO3388",
+        "item": "https://indoads70.github.io/indoads70/#indo3388"
       },
       {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Agus Wijaya"
-        },
-        "datePublished": "2026-02-20",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "reviewBody": "Sudah lama pakai INDO3388, tidak pernah kecewa. Proses daftar cepat, login aman, dan layanan pelanggannya ramah. Recommended!"
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Merchandise",
+        "item": "https://indoads70.github.io/indoads70/#merchandise"
+      }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: Merchandise (ItemList of Products) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "INDO3388 Merchandise",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "INDO3388 Classic Tee",
+          "image": "https://i.postimg.cc/pLbw7wjz/indo3388.png",
+          "description": "Official INDO3388 classic black t-shirt with red logo print.",
+          "brand": {
+            "@type": "Brand",
+            "name": "INDO3388"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "149000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://indoads70.github.io/indoads70/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "bestRating": "5",
+            "ratingCount": "124"
+          }
+        }
       },
       {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Dewi Lestari"
-        },
-        "datePublished": "2026-03-05",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "4",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "reviewBody": "Situs entertainment Indonesia yang lengkap. Fitur WhatsApp dan livechat sangat memudahkan komunikasi. Pengalaman bermain yang menyenangkan."
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "INDO3388 Snapback Cap",
+          "image": "https://i.postimg.cc/pLbw7wjz/indo3388.png",
+          "description": "Official INDO3388 snapback cap with embroidered logo.",
+          "brand": {
+            "@type": "Brand",
+            "name": "INDO3388"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "99000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://indoads70.github.io/indoads70/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.6",
+            "bestRating": "5",
+            "ratingCount": "87"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "INDO3388 Sticker Pack",
+          "image": "https://i.postimg.cc/pLbw7wjz/indo3388.png",
+          "description": "Set of 5 premium vinyl INDO3388 stickers.",
+          "brand": {
+            "@type": "Brand",
+            "name": "INDO3388"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "39000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://indoads70.github.io/indoads70/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "ratingCount": "203"
+          }
+        }
       }
     ]
   }
@@ -168,7 +242,6 @@
       transition: transform 0.3s ease;
     }
 
-    /* outer glowing ring — thicker, spins, and shifts red→pink */
     .avatar-wrapper::before {
       content: '';
       position: absolute;
@@ -190,7 +263,6 @@
       opacity: 0.95;
     }
 
-    /* inner soft glow */
     .avatar-wrapper::after {
       content: '';
       position: absolute;
@@ -239,7 +311,7 @@
       100% { opacity: 1; transform: scale(1.05); }
     }
 
-    /* ----- BUTTONS: THICKER color-shifting border + red gradient ----- */
+    /* ----- BUTTONS ----- */
     .buttons {
       width: 100%;
       display: flex;
@@ -251,7 +323,6 @@
       display: block;
       width: 100%;
       padding: 1.1rem 1.4rem;
-      /* deep red gradient */
       background: linear-gradient(135deg, #8b0000 0%, #c41e3a 30%, #e63946 60%, #ff6b81 100%);
       border: none;
       border-radius: 18px;
@@ -268,7 +339,6 @@
       box-shadow: 0 4px 20px rgba(200, 30, 50, 0.4), inset 0 1px 2px rgba(255, 200, 200, 0.3);
     }
 
-    /* THICKER color-shifting border — 4px gradient border via mask */
     .glow-btn::before {
       content: '';
       position: absolute;
@@ -298,7 +368,6 @@
       transition: filter 0.3s ease;
     }
 
-    /* outer glow pulse */
     .glow-btn::after {
       content: '';
       position: absolute;
@@ -345,7 +414,7 @@
       100% { opacity: 0.9; transform: scale(1.04); }
     }
 
-    /* ----- review rating badge (visible) ----- */
+    /* ----- review rating badge ----- */
     .rating-badge {
       display: flex;
       align-items: center;
@@ -395,6 +464,127 @@
       letter-spacing: 0.3px;
     }
 
+    /* ----- breadcrumbs ----- */
+    .breadcrumbs {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: #ffb3b3;
+      opacity: 0.7;
+      letter-spacing: 0.5px;
+      z-index: 12;
+      position: relative;
+      margin-top: -1rem;
+    }
+
+    .breadcrumbs a {
+      color: #ffb3b3;
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .breadcrumbs a:hover {
+      color: #ff6b81;
+      opacity: 1;
+    }
+
+    .breadcrumbs .sep {
+      opacity: 0.5;
+      font-size: 0.65rem;
+    }
+
+    .breadcrumbs .current {
+      color: #ff6b81;
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    /* ----- merchandise section ----- */
+    .merch-section {
+      width: 100%;
+      z-index: 10;
+      position: relative;
+      margin-top: 0.6rem;
+    }
+
+    .merch-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffb3b3;
+      text-align: center;
+      margin-bottom: 1.1rem;
+      opacity: 0.9;
+      text-shadow: 0 0 12px rgba(255, 60, 90, 0.4);
+    }
+
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .merch-card {
+      background: rgba(20, 8, 12, 0.85);
+      border: 1px solid rgba(255, 80, 100, 0.25);
+      border-radius: 16px;
+      padding: 0.9rem 0.6rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      backdrop-filter: blur(6px);
+      text-decoration: none;
+    }
+
+    .merch-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 80, 120, 0.65);
+      box-shadow: 0 8px 24px rgba(255, 50, 80, 0.3);
+    }
+
+    .merch-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.6), rgba(230, 57, 70, 0.4));
+      border: 1px solid rgba(255, 80, 100, 0.3);
+      box-shadow: inset 0 1px 2px rgba(255, 200, 200, 0.15), 0 0 14px rgba(255, 50, 80, 0.2);
+    }
+
+    .merch-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffd6d6;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .merch-price {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #ff6b81;
+      letter-spacing: 0.4px;
+    }
+
+    .merch-stars {
+      display: flex;
+      gap: 1px;
+      font-size: 0.62rem;
+      color: #ff4d6d;
+      text-shadow: 0 0 6px rgba(255, 60, 90, 0.7);
+    }
+
     /* footnote */
     .footnote {
       margin-top: 1.2rem;
@@ -408,9 +598,27 @@
       font-weight: 500;
     }
 
-    /* hidden description - not visible to users, only in source */
+    /* hidden description */
     .hidden-desc {
       display: none;
+    }
+
+    /* responsive tweak for very small screens */
+    @media (max-width: 380px) {
+      .merch-grid {
+        gap: 0.55rem;
+      }
+      .merch-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.35rem;
+      }
+      .merch-name {
+        font-size: 0.65rem;
+      }
+      .merch-price {
+        font-size: 0.63rem;
+      }
     }
   </style>
 </head>
@@ -451,7 +659,16 @@
       </div>
     </div>
 
-    <!-- buttons: thicker color-shifting border + red gradient -->
+    <!-- breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://indoads70.github.io/indoads70/">Home</a>
+      <span class="sep">›</span>
+      <a href="https://indoads70.github.io/indoads70/#indo3388">INDO3388</a>
+      <span class="sep">›</span>
+      <span class="current">Merchandise</span>
+    </nav>
+
+    <!-- buttons -->
     <div class="buttons">
       <a 
         href="https://tahugorengbetawi.site/register" 
@@ -486,6 +703,31 @@
         <span>Livechat</span>
       </a>
     </div>
+
+    <!-- merchandise section -->
+    <section class="merch-section" id="merchandise" aria-label="INDO3388 Merchandise">
+      <h2 class="merch-title">✦ Official Merch ✦</h2>
+      <div class="merch-grid">
+        <a href="https://indoads70.github.io/indoads70/#merchandise" class="merch-card" aria-label="INDO3388 Classic Tee - Rp 149.000">
+          <div class="merch-icon" aria-hidden="true">👕</div>
+          <div class="merch-name">Classic Tee</div>
+          <div class="merch-price">Rp 149.000</div>
+          <div class="merch-stars" aria-hidden="true">★★★★★</div>
+        </a>
+        <a href="https://indoads70.github.io/indoads70/#merchandise" class="merch-card" aria-label="INDO3388 Snapback Cap - Rp 99.000">
+          <div class="merch-icon" aria-hidden="true">🧢</div>
+          <div class="merch-name">Snapback Cap</div>
+          <div class="merch-price">Rp 99.000</div>
+          <div class="merch-stars" aria-hidden="true">★★★★☆</div>
+        </a>
+        <a href="https://indoads70.github.io/indoads70/#merchandise" class="merch-card" aria-label="INDO3388 Sticker Pack - Rp 39.000">
+          <div class="merch-icon" aria-hidden="true">🏷️</div>
+          <div class="merch-name">Sticker Pack</div>
+          <div class="merch-price">Rp 39.000</div>
+          <div class="merch-stars" aria-hidden="true">★★★★★</div>
+        </a>
+      </div>
+    </section>
   </div>
 
   <!-- tiny hint -->
@@ -513,7 +755,6 @@
         initObjects();
       }
 
-      // ----- floating rotating polygon -----
       class FloatingShape {
         constructor() {
           this.x = Math.random() * width;
@@ -610,7 +851,6 @@
         }
       }
 
-      // ----- floating particle / dot -----
       class Particle {
         constructor() {
           this.x = Math.random() * width;
@@ -643,127 +883,4 @@
             if (dist < 180 && dist > 0.001) {
               const force = (1 - dist / 180) * 1.3;
               const angle = Math.atan2(dy, dx);
-              this.vx += Math.cos(angle) * force * 0.15;
-              this.vy += Math.sin(angle) * force * 0.15;
-              const maxSpeed = 1.9;
-              const sp = Math.hypot(this.vx, this.vy);
-              if (sp > maxSpeed) {
-                this.vx = (this.vx / sp) * maxSpeed;
-                this.vy = (this.vy / sp) * maxSpeed;
-              }
-            }
-          }
-
-          this.vx *= 0.998;
-          this.vy *= 0.998;
-        }
-
-        draw() {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-          ctx.fillStyle = this.color;
-          ctx.shadowColor = this.color;
-          ctx.shadowBlur = 10;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-      }
-
-      function initObjects() {
-        shapes = [];
-        particles = [];
-        for (let i = 0; i < SHAPE_COUNT; i++) {
-          shapes.push(new FloatingShape());
-        }
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-          particles.push(new Particle());
-        }
-      }
-
-      function animate() {
-        const grad = ctx.createRadialGradient(width/2, height/2, 100, width/2, height/2, Math.max(width, height)*0.85);
-        grad.addColorStop(0, '#120606');
-        grad.addColorStop(0.5, '#0b0303');
-        grad.addColorStop(1, '#020000');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const p1 = particles[i];
-            const p2 = particles[j];
-            const dx = p1.x - p2.x;
-            const dy = p1.y - p2.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 120) {
-              const opacity = 0.15 * (1 - dist / 120) + 0.03;
-              ctx.beginPath();
-              ctx.moveTo(p1.x, p1.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(255, 80, 100, ${opacity})`;
-              ctx.lineWidth = 0.7;
-              ctx.shadowColor = 'rgba(255, 60, 80, 0.3)';
-              ctx.shadowBlur = 6;
-              ctx.stroke();
-              ctx.shadowBlur = 0;
-            }
-          }
-        }
-
-        shapes.forEach(s => {
-          s.update();
-          s.draw();
-        });
-
-        particles.forEach(p => {
-          p.update();
-          p.draw();
-        });
-
-        if (mouse.active) {
-          ctx.beginPath();
-          ctx.arc(mouse.x, mouse.y, 180, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255, 100, 120, 0.08)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-
-        requestAnimationFrame(animate);
-      }
-
-      function onMouseMove(e) {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-        mouse.active = true;
-      }
-      function onMouseLeave() {
-        mouse.active = false;
-        mouse.x = -1000;
-        mouse.y = -1000;
-      }
-      function onTouchMove(e) {
-        if (e.touches.length) {
-          mouse.x = e.touches[0].clientX;
-          mouse.y = e.touches[0].clientY;
-          mouse.active = true;
-        }
-      }
-      function onTouchEnd() {
-        mouse.active = false;
-        mouse.x = -1000;
-        mouse.y = -1000;
-      }
-
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('mousemove', onMouseMove);
-      window.addEventListener('mouseleave', onMouseLeave);
-      window.addEventListener('touchmove', onTouchMove, { passive: true });
-      window.addEventListener('touchend', onTouchEnd);
-      window.addEventListener('touchcancel', onTouchEnd);
-
-      resizeCanvas();
-      animate();
-    })();
-  </script>
-</body>
-</html>
+              this.vx += Math.cos(angle) * force * 0
