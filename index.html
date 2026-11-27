@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>INDO3388 link in bio</title>
+  <meta name="description" content="Indo3388 is an online entertainment platform based in Indonesia, offering a variety of digital games and services. The official site at indo3388official.com provides access to its collection of interactive experiences, with a focus on user engagement and community.">
+  <meta name="keywords" content="INDO3388, INDO3388 daftar, INDO3388 login, INDO3388 online, INDO3388 link in bio">
+<meta name="twitter:title" content="INDO3388 link in bio">
+<meta name="twitter:description" content="Indo3388 is an online entertainment platform based in Indonesia, offering a variety of digital games and services. The official site at indo3388official.com provides access to its collection of interactive experiences, with a focus on user engagement and community.">
+<meta property="og:title" content="INDO3388 link in bio">
+<meta property="og:description" content="Indo3388 is an online entertainment platform based in Indonesia, offering a variety of digital games and services. The official site at indo3388official.com provides access to its collection of interactive experiences, with a focus on user engagement and community.">
+<meta name="robots" content="INDEX, FOLLOW">
+<meta name="Content-Type" content="text/html">
+<meta name="twitter:card" content="summary">
+<meta name="og:type" content="website">
+<meta name="author" content="INDO3388">
+<meta property="og:image" content="https://i.postimg.cc/pLbw7wjz/indo3388.png">
+
+<link rel="icon" href="https://i.postimg.cc/QdDX5904/indo3388ico.png" type="image/gif">
+
+<meta property="og:site_name" content="INDO3388">
+<meta name="twitter:site" content="INDO3388">
+<meta name="twitter:image" content="https://i.postimg.cc/pLbw7wjz/indo3388.png">
+<meta property="og:image:alt" content="INDO3388">
+<meta name="viewport" content="width=1280">
+<meta property="og:url" content="https://www.indo3388official.com/">
+<link rel="canonical" href="https://www.indo3388official.com/" />
+
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0b0b0e;
+      padding: 1.5rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ----- interactive background canvas ----- */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* main card */
+    .bio-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    /* ----- FEATURED IMAGE with thicker red→pink ring ----- */
+    .avatar-wrapper {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    /* outer glowing ring — thicker, spins, and shifts red→pink */
+    .avatar-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff1a1a,
+        #ff4d6d,
+        #ff8099,
+        #ff4d6d,
+        #ff1a1a,
+        #cc0000,
+        #ff1a1a
+      );
+      animation: spinRing 5s linear infinite, ringHue 4s ease-in-out infinite alternate;
+      z-index: 1;
+      filter: blur(5px) drop-shadow(0 0 20px rgba(255, 40, 60, 1));
+      opacity: 0.95;
+    }
+
+    /* inner soft glow */
+    .avatar-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 60, 60, 0.4) 0%, rgba(255, 120, 140, 0.15) 50%, transparent 75%);
+      animation: pulseSoft 3s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(12px);
+    }
+
+    .avatar-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #0b0b0e;
+      position: relative;
+      z-index: 2;
+      background: #1a1a1a;
+      transition: transform 0.3s ease;
+    }
+
+    .avatar-wrapper:hover .avatar-img {
+      transform: scale(1.03);
+    }
+
+    .avatar-wrapper:hover::before {
+      filter: blur(6px) drop-shadow(0 0 32px rgba(255, 60, 100, 1));
+      opacity: 1;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes ringHue {
+      0% { filter: blur(5px) drop-shadow(0 0 20px rgba(255, 30, 30, 1)) hue-rotate(0deg); }
+      100% { filter: blur(5px) drop-shadow(0 0 26px rgba(255, 100, 140, 1)) hue-rotate(15deg); }
+    }
+
+    @keyframes pulseSoft {
+      0% { opacity: 0.5; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* ----- BUTTONS: THICKER color-shifting border + red gradient ----- */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .glow-btn {
+      display: block;
+      width: 100%;
+      padding: 1.1rem 1.4rem;
+      /* deep red gradient */
+      background: linear-gradient(135deg, #8b0000 0%, #c41e3a 30%, #e63946 60%, #ff6b81 100%);
+      border: none;
+      border-radius: 18px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(200, 30, 50, 0.4), inset 0 1px 2px rgba(255, 200, 200, 0.3);
+    }
+
+    /* THICKER color-shifting border — 4px gradient border via mask */
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(
+        135deg,
+        #ff1a1a,
+        #ff4d6d,
+        #ff8099,
+        #ff4d6d,
+        #ff1a1a,
+        #cc0000,
+        #ff1a1a
+      );
+      background-size: 400% 400%;
+      animation: borderShift 3.5s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.95;
+      filter: drop-shadow(0 0 10px rgba(255, 40, 60, 0.9));
+      transition: filter 0.3s ease;
+    }
+
+    /* outer glow pulse */
+    .glow-btn::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 22px;
+      background: radial-gradient(circle, rgba(255, 50, 70, 0.5) 0%, rgba(255, 130, 150, 0.2) 50%, transparent 75%);
+      animation: outerPulse 2.8s ease-in-out infinite alternate;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(12px);
+    }
+
+    .glow-btn span {
+      position: relative;
+      z-index: 5;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .glow-btn:hover {
+      background: linear-gradient(135deg, #a00000 0%, #d4284a 30%, #f04b5a 60%, #ff8599 100%);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 8px 30px rgba(255, 50, 80, 0.6), inset 0 2px 4px rgba(255, 220, 220, 0.4);
+      color: #ffffff;
+    }
+
+    .glow-btn:hover::before {
+      filter: drop-shadow(0 0 20px rgba(255, 80, 120, 1));
+      opacity: 1;
+    }
+
+    .glow-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 10px rgba(200, 30, 50, 0.5);
+    }
+
+    @keyframes borderShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes outerPulse {
+      0% { opacity: 0.4; transform: scale(0.98); }
+      100% { opacity: 0.9; transform: scale(1.04); }
+    }
+
+    /* footnote */
+    .footnote {
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      color: #ffb3b3;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      z-index: 10;
+      position: relative;
+      font-weight: 500;
+    }
+
+    /* hidden description - not visible to users, only in source */
+    .hidden-desc {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- hidden original description of Indo3388 (for source visibility only) -->
+  <div class="hidden-desc" aria-hidden="true" style="display:none;">
+    Indo3388 operates as a digital entertainment portal focused on the Indonesian market. Through indo3388official.com, users can explore a curated selection of online games and interactive services. The platform emphasizes accessibility and community engagement, providing a centralized hub for its audience.
+  </div>
+
+  <!-- interactive background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- main bio card -->
+  <div class="bio-card">
+    <!-- featured picture with thicker red→pink ring -->
+    <div class="avatar-wrapper">
+      <img 
+        class="avatar-img" 
+        src="https://files.sitestatic.net/ImageFile/2024041017594400000092c97e188dOABAABF__300x300.png" 
+        alt="featured portrait"
+        loading="eager"
+      >
+    </div>
+
+    <!-- buttons: thicker color-shifting border + red gradient -->
+    <div class="buttons">
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Daftar</span>
+      </a>
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Login</span>
+      </a>
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>WhatsApp</span>
+      </a>
+      <a 
+        href="https://secure.livechatenterprise.com/licence/14655579/v2/open_chat.cgi" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Livechat</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- tiny hint -->
+  <div class="footnote">✦ Copyright 2026 · INDO3388  ✦</div>
+
+  <!-- interactive background: floating geometric shapes + particles -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width, height;
+      let shapes = [];
+      let particles = [];
+      const SHAPE_COUNT = 14;
+      const PARTICLE_COUNT = 60;
+
+      let mouse = { x: -1000, y: -1000, active: false };
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initObjects();
+      }
+
+      // ----- floating rotating polygon -----
+      class FloatingShape {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.radius = Math.random() * 45 + 25;
+          this.sides = Math.floor(Math.random() * 4) + 3;
+          this.angle = Math.random() * Math.PI * 2;
+          this.spin = (Math.random() - 0.5) * 0.012;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.color = Math.random() > 0.5
+            ? `rgba(255, 60, 80, ${Math.random() * 0.25 + 0.08})`
+            : `rgba(255, 180, 190, ${Math.random() * 0.2 + 0.06})`;
+          this.lineWidth = Math.random() * 2 + 1.2;
+          this.baseRadius = this.radius;
+        }
+
+        update() {
+          this.angle += this.spin;
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < -120) this.x = width + 120;
+          if (this.x > width + 120) this.x = -120;
+          if (this.y < -120) this.y = height + 120;
+          if (this.y > height + 120) this.y = -120;
+
+          if (mouse.active) {
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 220 && dist > 0.001) {
+              const force = (1 - dist / 220) * 1.5;
+              const angle = Math.atan2(dy, dx);
+              this.vx += Math.cos(angle) * force * 0.1;
+              this.vy += Math.sin(angle) * force * 0.1;
+              const maxSpeed = 1.6;
+              const sp = Math.hypot(this.vx, this.vy);
+              if (sp > maxSpeed) {
+                this.vx = (this.vx / sp) * maxSpeed;
+                this.vy = (this.vy / sp) * maxSpeed;
+              }
+            }
+          }
+
+          this.vx *= 0.997;
+          this.vy *= 0.997;
+
+          if (Math.abs(this.vx) < 0.02 && Math.random() < 0.01) {
+            this.vx += (Math.random() - 0.5) * 0.12;
+          }
+          if (Math.abs(this.vy) < 0.02 && Math.random() < 0.01) {
+            this.vy += (Math.random() - 0.5) * 0.12;
+          }
+
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const distToMouse = mouse.active ? Math.hypot(dx, dy) : Infinity;
+          if (mouse.active && distToMouse < 240) {
+            this.radius = this.baseRadius + 18 * (1 - distToMouse / 240);
+          } else {
+            this.radius = this.baseRadius;
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+
+          ctx.beginPath();
+          const r = this.radius;
+          for (let i = 0; i < this.sides; i++) {
+            const a = (i / this.sides) * Math.PI * 2;
+            const px = Math.cos(a) * r;
+            const py = Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = this.lineWidth;
+          ctx.shadowColor = 'rgba(255, 60, 80, 0.5)';
+          ctx.shadowBlur = 14;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          const fillColor = this.color.replace(/[\d.]+\)$/, '0.04)');
+          ctx.fillStyle = fillColor;
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      // ----- floating particle / dot -----
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = (Math.random() - 0.5) * 0.6;
+          this.r = Math.random() * 2.8 + 1;
+          this.color = Math.random() > 0.5
+            ? 'rgba(255, 80, 100, 0.7)'
+            : 'rgba(255, 200, 210, 0.6)';
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 1 || this.x > width - 1) {
+            this.vx *= -1;
+            this.x = Math.min(Math.max(this.x, 1), width - 1);
+          }
+          if (this.y < 1 || this.y > height - 1) {
+            this.vy *= -1;
+            this.y = Math.min(Math.max(this.y, 1), height - 1);
+          }
+
+          if (mouse.active) {
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 180 && dist > 0.001) {
+              const force = (1 - dist / 180) * 1.3;
+              const angle = Math.atan2(dy, dx);
+              this.vx += Math.cos(angle) * force * 0.15;
+              this.vy += Math.sin(angle) * force * 0.15;
+              const maxSpeed = 1.9;
+              const sp = Math.hypot(this.vx, this.vy);
+              if (sp > maxSpeed) {
+                this.vx = (this.vx / sp) * maxSpeed;
+                this.vy = (this.vy / sp) * maxSpeed;
+              }
+            }
+          }
+
+          this.vx *= 0.998;
+          this.vy *= 0.998;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.shadowColor = this.color;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function initObjects() {
+        shapes = [];
+        particles = [];
+        for (let i = 0; i < SHAPE_COUNT; i++) {
+          shapes.push(new FloatingShape());
+        }
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animate() {
+        const grad = ctx.createRadialGradient(width/2, height/2, 100, width/2, height/2, Math.max(width, height)*0.85);
+        grad.addColorStop(0, '#120606');
+        grad.addColorStop(0.5, '#0b0303');
+        grad.addColorStop(1, '#020000');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const p1 = particles[i];
+            const p2 = particles[j];
+            const dx = p1.x - p2.x;
+            const dy = p1.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              const opacity = 0.15 * (1 - dist / 120) + 0.03;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(255, 80, 100, ${opacity})`;
+              ctx.lineWidth = 0.7;
+              ctx.shadowColor = 'rgba(255, 60, 80, 0.3)';
+              ctx.shadowBlur = 6;
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+
+        shapes.forEach(s => {
+          s.update();
+          s.draw();
+        });
+
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+
+        if (mouse.active) {
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, 180, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 100, 120, 0.08)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      function onMouseMove(e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }
+      function onMouseLeave() {
+        mouse.active = false;
+        mouse.x = -1000;
+        mouse.y = -1000;
+      }
+      function onTouchMove(e) {
+        if (e.touches.length) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+          mouse.active = true;
+        }
+      }
+      function onTouchEnd() {
+        mouse.active = false;
+        mouse.x = -1000;
+        mouse.y = -1000;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseleave', onMouseLeave);
+      window.addEventListener('touchmove', onTouchMove, { passive: true });
+      window.addEventListener('touchend', onTouchEnd);
+      window.addEventListener('touchcancel', onTouchEnd);
+
+      resizeCanvas();
+      animate();
+    })();
+  </script>
+</body>
+</html>
