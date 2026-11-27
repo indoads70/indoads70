@@ -4,4 +4,4 @@ Disallow: /nogooglebot/
 User-agent: *
 Allow: /
 
-Sitemap: https://indo3388official.com/sitemap.xml
+Sitemap: https://indoads70.github.io/sitemap.xml
