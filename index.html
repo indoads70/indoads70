@@ -409,11 +409,21 @@
       font-size: 0.8rem;
       color: var(--text-light);
       font-weight: 600;
+      transition: color 0.3s ease; /* Smooth transition when number changes */
     }
 
     .member-count span {
       color: var(--text-muted);
       font-weight: 400;
+    }
+
+    /* Flash effect when number goes UP */
+    .member-count.up {
+      color: #25D366; /* Green flash */
+    }
+    /* Flash effect when number goes DOWN */
+    .member-count.down {
+      color: #ff1a1a; /* Red flash */
     }
 
     .status-row {
@@ -485,7 +495,7 @@
       50% { opacity: 0.6; transform: scale(0.9); }
     }
 
-    /* === SEO CONTENT SECTION (NEW) === */
+    /* === SEO CONTENT SECTION === */
     .seo-content {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -584,7 +594,7 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
             Terverifikasi
           </div>
-          <div class="member-count">500K+ <span>Member Aktif</span></div>
+          <div class="member-count" id="member-counter">500,000 <span>Member Aktif</span></div>
         </div>
       </div>
 
@@ -606,7 +616,6 @@
       </div>
     </section>
 
-    <!-- NEW SEO CONTENT SECTION -->
     <section class="seo-content">
       <h2>Tentang INDO3388</h2>
       <p>INDO3388 adalah portal hiburan digital resmi untuk pengguna di Indonesia. Kami menyediakan akses link alternatif terbaru untuk memudahkan proses daftar dan login akun Anda.</p>
@@ -680,6 +689,47 @@
     document.querySelector('.glow-wrapper').addEventListener('mouseenter', () => {
       card.style.transition = 'transform 0.1s ease';
     });
+
+    // 4. Dynamic Member Counter (Goes Up & Down, trends Up)
+    const memberCounter = document.getElementById('member-counter');
+    let currentMembers = 327521; // Starting value
+
+    function updateMembers() {
+      // 75% chance to go UP, 25% chance to go DOWN
+      const isGoingUp = Math.random() < 0.75;
+      let changeAmount = 0;
+
+      if (isGoingUp) {
+        // Increase by 10 to 500 members
+        changeAmount = Math.floor(Math.random() * 490) + 10;
+        currentMembers += changeAmount;
+        
+        // Add green flash effect
+        memberCounter.classList.add('up');
+        setTimeout(() => memberCounter.classList.remove('up'), 500);
+      } else {
+        // Decrease by 1 to 5 members (small dip)
+        changeAmount = Math.floor(Math.random() * 5) + 1;
+        currentMembers -= changeAmount;
+
+        // Add red flash effect
+        memberCounter.classList.add('down');
+        setTimeout(() => memberCounter.classList.remove('down'), 500);
+      }
+
+      // Format number with comma (e.g., 500,123)
+      const formattedNumber = currentMembers.toLocaleString('en-US');
+      
+      // Update the HTML
+      memberCounter.innerHTML = `${formattedNumber} <span>Member Aktif</span>`;
+
+      // Schedule the next update randomly between 1.5 to 4 seconds
+      const nextUpdateTime = Math.random() * 2500 + 1500;
+      setTimeout(updateMembers, nextUpdateTime);
+    }
+
+    // Start the counter after a short delay
+    setTimeout(updateMembers, 2000);
   </script>
 </body>
 </html>
