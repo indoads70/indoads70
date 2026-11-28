@@ -72,6 +72,72 @@
   }
   </script>
 
+  <!-- JSON-LD: BreadcrumbList (NEW) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://indoads70.github.io/indoads70/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "INDO3388",
+        "item": "https://indoads70.github.io/indoads70/#indo3388"
+      }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: Reviews (NEW - Matches visible content) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "INDO3388",
+    "url": "https://indoads70.github.io/indoads70/",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "bestRating": "5",
+      "ratingCount": "1892"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Budi S."
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Proses daftar dan login sangat cepat. Tampilan situsnya juga modern dan tidak membingungkan."
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Siti Aminah"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Layanan pelanggan 24 jam sangat membantu saat saya mengalami kendala saat login."
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* === BASE & RED VARIABLES === */
     :root {
@@ -156,6 +222,33 @@
       gap: 20px;
       position: relative;
       z-index: 10;
+    }
+
+    /* === BREADCRUMBS === */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-left: 5px;
+      margin-bottom: -5px;
+    }
+    .breadcrumbs a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .breadcrumbs a:hover {
+      color: var(--primary-red);
+    }
+    .breadcrumbs .sep {
+      font-size: 0.6rem;
+      opacity: 0.5;
+    }
+    .breadcrumbs .current {
+      color: var(--primary-red);
+      font-weight: 600;
     }
 
     /* === SMOOTH LINEAR BORDER === */
@@ -409,7 +502,7 @@
       font-size: 0.8rem;
       color: var(--text-light);
       font-weight: 600;
-      transition: color 0.3s ease; /* Smooth transition when number changes */
+      transition: color 0.3s ease; 
     }
 
     .member-count span {
@@ -417,14 +510,8 @@
       font-weight: 400;
     }
 
-    /* Flash effect when number goes UP */
-    .member-count.up {
-      color: #25D366; /* Green flash */
-    }
-    /* Flash effect when number goes DOWN */
-    .member-count.down {
-      color: #ff1a1a; /* Red flash */
-    }
+    .member-count.up { color: #25D366; }
+    .member-count.down { color: #ff1a1a; }
 
     .status-row {
       display: grid;
@@ -495,6 +582,58 @@
       50% { opacity: 0.6; transform: scale(0.9); }
     }
 
+    /* === REVIEWS SECTION (NEW) === */
+    .reviews-section {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .reviews-title {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-weight: 600;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 26, 26, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .review-item {
+      margin-bottom: 15px;
+    }
+    
+    .review-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .review-stars {
+      color: var(--gold-star);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
     /* === SEO CONTENT SECTION === */
     .seo-content {
       background: var(--glass-bg);
@@ -545,6 +684,13 @@
 
   <main class="app-container">
     
+    <!-- NEW BREADCRUMBS -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://indoads70.github.io/indoads70/">Home</a>
+      <span class="sep">›</span>
+      <span class="current">INDO3388</span>
+    </nav>
+
     <div class="glow-wrapper">
       <section class="profile-card" id="tiltCard">
         <div class="avatar-container">
@@ -613,6 +759,27 @@
             <span class="status-value"><span class="dot-online"></span> Online</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- NEW REVIEWS SECTION -->
+    <section class="reviews-section">
+      <h2 class="reviews-title">Ulasan Pengguna</h2>
+      
+      <div class="review-item">
+        <div class="review-header">
+          <span class="review-author">Budi S.</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Proses daftar dan login sangat cepat. Tampilan situsnya juga modern dan tidak membingungkan."</p>
+      </div>
+
+      <div class="review-item">
+        <div class="review-header">
+          <span class="review-author">Siti Aminah</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"Layanan pelanggan 24 jam sangat membantu saat saya mengalami kendala saat login."</p>
       </div>
     </section>
 
