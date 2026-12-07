@@ -4,4 +4,4 @@ Disallow: /nogooglebot/
 User-agent: *
 Allow: /
 
-Sitemap: https://indoads70.github.io/indoads70/sitemap.xml
+Sitemap: https://indoads70.github.io/indoads70/sitemap-main.xml
